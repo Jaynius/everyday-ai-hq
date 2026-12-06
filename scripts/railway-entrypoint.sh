@@ -53,6 +53,8 @@ if [ ! -s /data/agentos/instance-protection.json ] && [ "${AGENTOS_INITIAL_ADMIN
   exit 1
 fi
 
-# Clean stale lock from previous container — keep existing state for fast restart
-find /data/openclaw/tmp -mindepth 1 -delete 2>/dev/null || true
+# Clean stale gateway state + tmp from previous container for clean bootstrap
+# Note: this runs on every container start; the supervisor handles the gateway lifecycle
+find /data/openclaw -mindepth 1 -delete 2>/dev/null || true
+find /data/openclaw-config -mindepth 1 -delete 2>/dev/null || true
 exec gosu node:node node /agentos/scripts/railway-supervisor.mjs
