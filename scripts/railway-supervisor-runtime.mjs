@@ -240,7 +240,7 @@ export function createGatewaySupervisor(options) {
       OPENCLAW_STATE_DIR: stateDir,
       OPENCLAW_CONFIG_PATH: configPath,
       OPENCLAW_SUPERVISOR_MODE: "external",
-      NODE_OPTIONS: "--max-old-space-size=192"
+      NODE_OPTIONS: "--max-old-space-size=160"
     };
     if (token) childEnv.OPENCLAW_GATEWAY_TOKEN = token;
     const child = spawn(invocation.command, invocation.args, {
