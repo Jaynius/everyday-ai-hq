@@ -16,8 +16,8 @@ export function createGatewaySupervisor(options) {
     socketPath,
     environment = process.env,
     allowUnconfigured = false,
-    startupTimeoutMs = 120_000,
-    readyTimeoutMs = 120_000,
+    startupTimeoutMs = 240_000,
+    readyTimeoutMs = 240_000,
     stopTimeoutMs = 10_000,
     healthIntervalMs = 5_000,
     healthFailureThreshold = 3,
@@ -240,7 +240,7 @@ export function createGatewaySupervisor(options) {
       OPENCLAW_STATE_DIR: stateDir,
       OPENCLAW_CONFIG_PATH: configPath,
       OPENCLAW_SUPERVISOR_MODE: "external",
-      NODE_OPTIONS: "--max-old-space-size=128"
+      NODE_OPTIONS: "--max-old-space-size=192"
     };
     if (token) childEnv.OPENCLAW_GATEWAY_TOKEN = token;
     const child = spawn(invocation.command, invocation.args, {
