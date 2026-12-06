@@ -57,7 +57,4 @@ fi
 find /data/openclaw -mindepth 1 -delete 2>/dev/null || true
 find /data/openclaw-config -mindepth 1 -delete 2>/dev/null || true
 
-# Limit Node.js heap to avoid OOM on 1GB containers
-export NODE_OPTIONS="--max-old-space-size=384"
-
 exec gosu node:node node /agentos/scripts/railway-supervisor.mjs

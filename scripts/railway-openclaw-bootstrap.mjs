@@ -5,12 +5,28 @@ import path from "node:path";
 const defaultConfigPath = "/data/openclaw/openclaw.json";
 const defaultBrowserPolicyPluginPath = "/agentos/openclaw-plugins/agentos-browser-policy";
 
+const DISABLED_PLUGINS = [
+  "anthropic",
+  "browser",
+  "canvas",
+  "cua-computer",
+  "deep-research",
+  "device-pair",
+  "geolocation",
+  "ollama",
+  "talk-voice",
+  "xai"
+];
+
 /**
  * Creates only the durable Gateway baseline required for a new Railway volume.
  *
  * Deliberately do not seed a provider, auth profile, model catalog entry, or
  * default model here. OpenClaw must stay unable to dispatch an agent turn until
  * the operator connects a provider and explicitly selects a model in AgentOS.
+ *
+ * Non-essential plugins are disabled to reduce memory footprint on 1GB Railway
+ * containers (the full 17-plugin load uses ~817MB RSS).
  */
 export async function bootstrapRailwayOpenClawConfig(env = process.env) {
   const configPath = env.OPENCLAW_CONFIG_PATH?.trim() || defaultConfigPath;
@@ -21,6 +37,9 @@ export async function bootstrapRailwayOpenClawConfig(env = process.env) {
   await mkdir(path.dirname(configPath), { recursive: true, mode: 0o700 });
 
   try {
+    const basePlugins = Object.fromEntries(
+      DISABLED_PLUGINS.map((name) => [name, { enabled: false }])
+    );
     await writeFile(
       configPath,
       `${JSON.stringify({
@@ -33,6 +52,12 @@ export async function bootstrapRailwayOpenClawConfig(env = process.env) {
         agents: {
           defaults: {
             models: {}
+          }
+        },
+        plugins: {
+          entries: {
+            ...basePlugins,
+            "agentos-browser-policy": { enabled: true }
           }
         }
       }, null, 2)}\n`,
@@ -69,6 +94,9 @@ async function ensureBrowserPolicyPluginConfig(configPath, pluginPath) {
   const currentPaths = Array.isArray(load.paths)
     ? load.paths.filter((entry) => typeof entry === "string" && entry.trim())
     : [];
+  const disabledEntries = Object.fromEntries(
+    DISABLED_PLUGINS.filter((name) => !(name in entries)).map((name) => [name, { enabled: false }])
+  );
   const nextConfig = {
     ...config,
     plugins: {
@@ -78,6 +106,7 @@ async function ensureBrowserPolicyPluginConfig(configPath, pluginPath) {
         paths: [...new Set([...currentPaths, pluginPath])]
       },
       entries: {
+        ...disabledEntries,
         ...entries,
         "agentos-browser-policy": {
           ...(entries["agentos-browser-policy"] &&
