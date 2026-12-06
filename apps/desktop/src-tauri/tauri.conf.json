@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "AgentOS",
+  "productName": "Everyday AI",
   "version": "0.11.1",
   "identifier": "app.sapienx.agentos",
   "build": {

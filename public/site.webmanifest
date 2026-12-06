@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "AgentOS — Control Plane",
-  "short_name": "AgentOS",
-  "description": "Human Control Layer for AI Agents and Companies | Built on OpenClaw.",
+  "name": "Everyday AI — Mission Control",
+  "short_name": "Everyday AI",
+  "description": "AI Agent Operations Center for Everyday AI | Powered by OpenClaw.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",
@@ -45,7 +45,7 @@
       "sizes": "1672x941",
       "type": "image/jpeg",
       "form_factor": "wide",
-      "label": "AgentOS Mission Control"
+      "label": "Everyday AI Mission Control"
     }
   ],
   "shortcuts": [

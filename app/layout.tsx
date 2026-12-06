@@ -12,8 +12,8 @@ import { getInstanceProtectionStatus, INSTANCE_PROTECTION_COOKIE } from "@/lib/s
 import "@/app/globals.css";
 import "@/app/workforce.css";
 
-const siteTitle = "AgentOS | Control Plane";
-const siteDescription = "Human Control Layer for AI Agents and Companies | Built on OpenClaw.";
+const siteTitle = "Everyday AI | Mission Control";
+const siteDescription = "AI Agent Operations Center for Everyday AI | Powered by OpenClaw.";
 const socialImagePath = "/readme/readme.jpeg";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_URL;
 const metadataBase = new URL(siteUrl ? (siteUrl.startsWith("http") ? siteUrl : `https://${siteUrl}`) : "http://localhost:3000");
@@ -27,11 +27,11 @@ export const metadata: Metadata = {
   metadataBase,
   title: siteTitle,
   description: siteDescription,
-  applicationName: "AgentOS",
+  applicationName: "Everyday AI",
   manifest: "/site.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "AgentOS",
+    title: "Everyday AI",
     statusBarStyle: "black-translucent",
     startupImage: [
       {
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "AgentOS | Control Plane",
+    siteName: "Everyday AI | Mission Control",
     title: siteTitle,
     description: siteDescription,
     images: [
