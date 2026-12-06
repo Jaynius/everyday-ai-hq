@@ -54,6 +54,6 @@ if [ ! -s /data/agentos/instance-protection.json ] && [ "${AGENTOS_INITIAL_ADMIN
 fi
 
 # Clean up stale gateway lock files from previous deployments
-find /data/openclaw/tmp -name 'state.*.lock' -type f -delete 2>/dev/null || true
+find /data/openclaw/tmp -name '*.lock' -type f -delete 2>/dev/null || true
 
 exec gosu node:node node /agentos/scripts/railway-supervisor.mjs
