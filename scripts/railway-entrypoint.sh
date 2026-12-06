@@ -54,7 +54,10 @@ if [ ! -s /data/agentos/instance-protection.json ] && [ "${AGENTOS_INITIAL_ADMIN
 fi
 
 # Clean stale gateway state + tmp from previous container for clean bootstrap
-# Note: this runs on every container start; the supervisor handles the gateway lifecycle
 find /data/openclaw -mindepth 1 -delete 2>/dev/null || true
 find /data/openclaw-config -mindepth 1 -delete 2>/dev/null || true
+
+# Limit Node.js heap to avoid OOM on 1GB containers
+export NODE_OPTIONS="--max-old-space-size=384"
+
 exec gosu node:node node /agentos/scripts/railway-supervisor.mjs
