@@ -57,4 +57,14 @@ fi
 find /data/openclaw -mindepth 1 -delete 2>/dev/null || true
 find /data/openclaw-config -mindepth 1 -delete 2>/dev/null || true
 
+# Swap file to stretch 1GB past gateway startup peak (~256MB, leaves ~200MB for data)
+SWAPFILE="/data/swapfile"
+if [ ! -f "$SWAPFILE" ]; then
+  echo "Creating 128MB swap file..." >&2
+  dd if=/dev/zero of="$SWAPFILE" bs=1M count=128 2>/dev/null
+  chmod 0600 "$SWAPFILE"
+  mkswap "$SWAPFILE" >/dev/null 2>&1 || true
+fi
+swapon "$SWAPFILE" 2>/dev/null && echo "Swap active." >&2 || echo "Swap unsupported in this container." >&2
+
 exec gosu node:node node /agentos/scripts/railway-supervisor.mjs
